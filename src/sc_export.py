@@ -18,7 +18,8 @@ import numpy as np
 import pandas as pd
 import scipy.sparse as sp
 
-from filter_io import cell_summary_path, classification_path, drop_artifacts
+from count_matrix import reads_per_gene_and_cell
+from filter_io import RESULT_COLUMN, cell_summary_path, classification_path, drop_artifacts
 
 
 # ---------------------------------------------------------------------------
@@ -30,38 +31,45 @@ def _prepare_classification(class_file, mode):
 
     In isoforms mode the comma-separated CB and FL columns are exploded
     so that each row represents one (isoform, cell) pair with its
-    count stored in ``_count``.
+    count stored in ``_count``. In reads mode each row is a (cell, gene)
+    pair with its reads in ``_count``.
     """
-    cls = drop_artifacts(pd.read_csv(class_file, sep="\t", dtype=str, low_memory=False))
-
+    header = pd.read_csv(class_file, sep="\t", nrows=0).columns
     required = ["CB", "associated_gene"]
     for col in required:
-        if col not in cls.columns:
+        if col not in header:
             print(
                 f"[ERROR] Column '{col}' not found in {class_file}.",
                 file=sys.stderr,
             )
             return None
 
-    if mode == "isoforms":
-        if "isoform" not in cls.columns:
-            print(
-                "[ERROR] Column 'isoform' not found in classification.",
-                file=sys.stderr,
-            )
+    if mode != "isoforms":
+        cls = reads_per_gene_and_cell(class_file, excluded_barcodes=("", "NA"))
+        if cls.empty:
+            print("[WARNING] No valid cell barcodes found.", file=sys.stdout)
             return None
+        return cls.rename(columns={"reads": "_count"})
 
-        cls["CB"] = cls["CB"].fillna("")
-        if "FL" in cls.columns:
-            cls["FL"] = cls["FL"].fillna("1")
-            cls["CB"] = cls["CB"].str.split(",")
-            cls["FL"] = cls["FL"].astype(str).str.split(",")
-            cls = cls.explode(["CB", "FL"])
-            cls["_count"] = pd.to_numeric(cls["FL"], errors="coerce").fillna(1)
-        else:
-            cls = cls.assign(CB=cls["CB"].str.split(",")).explode("CB")
-            cls["_count"] = 1
+    if "isoform" not in header:
+        print(
+            "[ERROR] Column 'isoform' not found in classification.",
+            file=sys.stderr,
+        )
+        return None
+
+    cls = drop_artifacts(pd.read_csv(
+        class_file, sep="\t", dtype=str, low_memory=False,
+        usecols=lambda c: c in ("isoform", "CB", "FL", "associated_gene", RESULT_COLUMN)))
+    cls["CB"] = cls["CB"].fillna("")
+    if "FL" in cls.columns:
+        cls["FL"] = cls["FL"].fillna("1")
+        cls["CB"] = cls["CB"].str.split(",")
+        cls["FL"] = cls["FL"].astype(str).str.split(",")
+        cls = cls.explode(["CB", "FL"])
+        cls["_count"] = pd.to_numeric(cls["FL"], errors="coerce").fillna(1)
     else:
+        cls = cls.assign(CB=cls["CB"].str.split(",")).explode("CB")
         cls["_count"] = 1
 
     # Filter to valid barcodes
@@ -86,18 +94,11 @@ def _build_gene_matrix(cls_df, mode):
     sp.csr_matrix, np.ndarray, np.ndarray
         Sparse matrix (cells × genes), barcode array, gene array.
     """
-    if mode == "isoforms":
-        counts = (
-            cls_df.groupby(["CB", "associated_gene"])["_count"]
-            .sum()
-            .reset_index()
-        )
-    else:
-        counts = (
-            cls_df.groupby(["CB", "associated_gene"])
-            .size()
-            .reset_index(name="_count")
-        )
+    counts = (
+        cls_df.groupby(["CB", "associated_gene"])["_count"]
+        .sum()
+        .reset_index()
+    )
 
     barcodes = sorted(counts["CB"].unique())
     genes = sorted(counts["associated_gene"].unique())

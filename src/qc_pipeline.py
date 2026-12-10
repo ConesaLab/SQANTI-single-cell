@@ -6,6 +6,7 @@ from qc_io import fill_design_table
 from sqanti3_qc_runner import run_sqanti3_qc
 from classification_enrichment import annotate_with_ujc_hash, annotate_with_cell_metadata, annotate_with_sample_support
 from cell_metrics import calculate_metrics_per_cell
+from reads_shards import run_reads_sharded
 from qc_outputs import write_outputs
 from qc_reports import generate_report, generate_multisample_report
 from sc_clustering import run_clustering_analysis
@@ -22,16 +23,19 @@ def main():
         print(f"Error: {e}", file=sys.stderr)
         sys.exit(1)
 
-    run_sqanti3_qc(args, df)
+    if args.mode == 'reads' and getattr(args, 'shards', 1) > 1:
+        run_reads_sharded(args, df)
+    else:
+        run_sqanti3_qc(args, df)
 
-    if not args.SKIPHASH and args.mode != 'isoforms':
-        annotate_with_ujc_hash(args, df)
+        if not args.SKIPHASH and args.mode != 'isoforms':
+            annotate_with_ujc_hash(args, df)
 
-    annotate_with_cell_metadata(args, df)
+        annotate_with_cell_metadata(args, df)
 
-    annotate_with_sample_support(args, df)
+        annotate_with_sample_support(args, df)
 
-    calculate_metrics_per_cell(args, df)
+        calculate_metrics_per_cell(args, df)
 
     if args.run_clustering:
         for _, row in df.iterrows():

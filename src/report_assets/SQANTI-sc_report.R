@@ -1924,7 +1924,9 @@ generate_sqantisc_plots <- function(SQANTI_cell_summary, Classification_file, Ju
 
   # Weighted by count: one row is an isoform in isoforms mode, so unweighted it would
   # count models. In reads mode count is 1.
-  gg_bulk_all_reads <<- ggplot(Classification_file[Classification_file$length > 0, ], aes(x = length, weight = count)) +
+  # A ggplot keeps its data until it is printed, so each one gets only the columns it maps.
+  gg_bulk_all_reads <<- ggplot(Classification_file[Classification_file$length > 0, c("length", "count")],
+                               aes(x = length, weight = count)) +
     geom_histogram(bins = 80, fill = "#CC6633", color = "black", alpha = 0.5) +
     scale_x_log10(breaks = bulk_len_breaks, labels = scales::comma) +
     annotation_logticks(sides = "b") +
@@ -1988,7 +1990,8 @@ generate_sqantisc_plots <- function(SQANTI_cell_summary, Classification_file, Ju
     levels = names(structural_category_palette)
   )
 
-  gg_bulk_length_by_category <<- ggplot(Classification_file[Classification_file$length > 0, ], aes(x = length, color = structural_category_pretty, weight = count)) +
+  gg_bulk_length_by_category <<- ggplot(Classification_file[Classification_file$length > 0,
+                                                            c("length", "count", "structural_category_pretty")], aes(x = length, color = structural_category_pretty, weight = count)) +
     geom_freqpoly(bins = 80, linewidth = 1.2, na.rm = TRUE) +
     labs(
       title = paste("All", entity_label, "Lengths Distribution by Structural Category"),
@@ -2018,7 +2021,7 @@ generate_sqantisc_plots <- function(SQANTI_cell_summary, Classification_file, Ju
   Classification_file$exons <- as.numeric(Classification_file$exons)
 
   gg_bulk_length_by_exon_type <<- ggplot(
-    Classification_file[Classification_file$length > 0, ],
+    Classification_file[Classification_file$length > 0, c("length", "count", "exons")],
     aes(x = length, color = ifelse(exons == 1, "Mono-Exon", "Multi-Exon"), weight = count)
   ) +
     geom_freqpoly(bins = 80, linewidth = 1.2, na.rm = TRUE) +
@@ -3790,7 +3793,27 @@ generate_sqantisc_plots <- function(SQANTI_cell_summary, Classification_file, Ju
   }
 }
 
-Classification <- data.table::fread(class.file, header = TRUE, sep = "\t", stringsAsFactors = FALSE, data.table = FALSE)
+# Only the columns the report uses: on a reads-mode sample the rest are most of the memory,
+# so a column the report starts using must be added here. Outside isoforms mode only the
+# isoform filter section uses isoform.
+REPORT_CLASS_COLS <- c("isoform", "length", "exons", "structural_category", "associated_gene",
+                       "ref_length", "diff_to_TSS", "diff_to_TTS", "all_canonical", "FL",
+                       "jxn_string", "CB", "filter_result", "ML_classifier", "intra_priming",
+                       "cells_detected")
+REPORT_JUNC_COLS <- c("isoform", "junction_category", "canonical")
+file_columns <- function(path) colnames(data.table::fread(path, sep = "\t", nrows = 0))
+read_report_columns <- function(path, wanted) {
+  data.table::fread(path, header = TRUE, sep = "\t", select = intersect(wanted, file_columns(path)),
+                    stringsAsFactors = FALSE, data.table = FALSE)
+}
+if (mode != "isoforms") {
+  REPORT_JUNC_COLS <- setdiff(REPORT_JUNC_COLS, "isoform")
+  if (!("filter_result" %in% file_columns(class.file))) {
+    REPORT_CLASS_COLS <- setdiff(REPORT_CLASS_COLS, "isoform")
+  }
+}
+
+Classification <- read_report_columns(class.file, REPORT_CLASS_COLS)
 if (mode == "isoforms" && "FL" %in% colnames(Classification)) {
   Classification$count <- sapply(strsplit(as.character(Classification$FL), ","), function(x) sum(as.numeric(x), na.rm = TRUE))
   Classification$count[is.na(Classification$count) | Classification$count == 0] <- 1
@@ -3872,7 +3895,7 @@ if ("filter_result" %in% colnames(Classification)) {
   Classification <- Classification[Classification$filter_result != "Artifact", , drop = FALSE]
   Classification$filter_result <- NULL
 }
-Junctions <- data.table::fread(junc.file, header = TRUE, sep = "\t", stringsAsFactors = FALSE, data.table = FALSE)
+Junctions <- read_report_columns(junc.file, REPORT_JUNC_COLS)
 
 # Add count column to Junctions for weighted quantification
 if (mode == "isoforms") {

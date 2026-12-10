@@ -7,6 +7,8 @@ import scanpy as sc
 import cell_context
 from filter_io import RESULT_COLUMN, classification_path, drop_artifacts
 
+CLUSTERING_CHUNK_ROWS = 2_000_000
+
 def prepare_anndata(args, row):
     """
     Load classification file and create an AnnData object.
@@ -24,68 +26,66 @@ def prepare_anndata(args, row):
     print(f"**** Loading data for clustering from {class_file}...", file=sys.stdout)
     
     try:
-        # Read necessary columns
         cols = ['associated_gene', 'CB', RESULT_COLUMN]
         if args.mode == 'isoforms':
             cols.append('FL')
-        
-        df = drop_artifacts(
-            pd.read_csv(class_file, sep='\t', usecols=lambda c: c in cols, dtype=str))
-        
-        # Filter valid CBs
-        df = df[(df['CB'].notna()) & (df['CB'] != '') & (df['CB'] != 'NA')]
-        
-        if df.empty:
+
+        # Read in pieces and keep only per (cell, gene) sums, so memory follows the
+        # matrix size, not the number of reads.
+        parts, n_cb_rows, n_novel = [], 0, 0
+        for df in pd.read_csv(class_file, sep='\t', usecols=lambda c: c in cols, dtype=str,
+                              chunksize=CLUSTERING_CHUNK_ROWS):
+            df = drop_artifacts(df)
+            df = df[(df['CB'].notna()) & (df['CB'] != '') & (df['CB'] != 'NA')]
+            n_cb_rows += len(df)
+
+            # Exclude novel genes — clustering should be based on annotated genes only
+            novel_mask = df['associated_gene'].str.startswith('novelGene_', na=False)
+            n_novel += int(novel_mask.sum())
+            df = df[~novel_mask]
+            if df.empty:
+                continue
+
+            if args.mode == 'isoforms':
+                # CB and FL are comma-separated
+                df = df.assign(CB=df['CB'].str.split(','))
+                if 'FL' in df.columns:
+                    df = df.assign(FL=df['FL'].fillna('1').astype(str).str.split(','))
+                    df = df.explode(['CB', 'FL'])
+                    df['count'] = pd.to_numeric(df['FL'], errors='coerce').fillna(1)
+                else:
+                    df = df.explode('CB')
+                    df['count'] = 1
+            else:
+                # Reads mode: each row is a read
+                df = df.assign(count=1)
+            parts.append(df.groupby(['CB', 'associated_gene'], observed=True)['count'].sum())
+
+        if n_cb_rows == 0:
             print(f"[WARNING] No valid cell barcodes found in {class_file}.", file=sys.stdout)
             return None
-
-        # Exclude novel genes — clustering should be based on annotated genes only
-        novel_mask = df['associated_gene'].str.startswith('novelGene_', na=False)
-        n_novel = novel_mask.sum()
         if n_novel > 0:
             unit = 'isoforms' if args.mode == 'isoforms' else 'reads'
             print(f"[INFO] Excluding {n_novel:,} {unit} mapped to novel genes from clustering.", file=sys.stdout)
-            df = df[~novel_mask]
-        
-        if df.empty:
+        if not parts:
             print(f"[WARNING] No reads mapped to annotated genes in {class_file}.", file=sys.stdout)
             return None
 
-        # Expand data if needed (isoforms mode)
-        if args.mode == 'isoforms':
-            # CB and FL are comma-separated
-            df['CB'] = df['CB'].str.split(',')
-            if 'FL' in df.columns:
-                df['FL'] = df['FL'].fillna('1').astype(str).str.split(',')
-                df = df.explode(['CB', 'FL'])
-                df['count'] = pd.to_numeric(df['FL'], errors='coerce').fillna(1)
-            else:
-                df = df.explode('CB')
-                df['count'] = 1
-        else:
-            # Reads mode: each row is a read
-            df['count'] = 1
-
-        # Aggregate by Gene and Cell
-        
         import scipy.sparse as sp
-        
-        # Factorize CBs and associated_genes for sparse indexing
-        cbs = df['CB'].astype('category')
-        genes = df['associated_gene'].astype('category')
-        
-        # Create sparse matrix
+
+        counts = pd.concat(parts).groupby(level=[0, 1]).sum()
+        cbs = pd.Categorical(counts.index.get_level_values(0))
+        genes = pd.Categorical(counts.index.get_level_values(1))
         count_matrix = sp.csr_matrix(
-            (df['count'].values, (cbs.cat.codes, genes.cat.codes)),
-            shape=(len(cbs.cat.categories), len(genes.cat.categories))
+            (counts.values, (cbs.codes, genes.codes)),
+            shape=(len(cbs.categories), len(genes.categories))
         )
-        
-        # Create AnnData
+
         adata = sc.AnnData(count_matrix)
-        adata.obs_names = cbs.cat.categories
-        adata.var_names = genes.cat.categories
+        adata.obs_names = cbs.categories
+        adata.var_names = genes.categories
         adata.var_names_make_unique()
-        
+
         return adata
 
     except Exception as e:
