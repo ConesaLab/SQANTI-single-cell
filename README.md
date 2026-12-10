@@ -116,7 +116,7 @@ The SQANTI-sc quality control script accepts the following arguments:
 usage: sqanti_sc.py [-h] --mode {reads,isoforms} --design DESIGN --refGTF REFGTF --refFasta REFFASTA 
                     [--out_dir OUT_DIR] [--input_dir INPUT_DIR] [--report {pdf,html,both,skip}] 
                     [-@ SAMTOOLS_CPUS] [--verbose] [--skip_hash] [--ignore_cell_summary]
-                    [--multisample_report] [--multisample_report_prefix PREFIX]
+                    [--multisample_report {pdf,html,both,skip}] [--multisample_report_prefix PREFIX]
                     [--count_matrix] [--export_h5ad] [--sqanti_reads_tables] [--run_clustering]
                     [--normalization {log1p,sqrt,pearson}] [--n_neighbors N] [--n_pc N]
                     [--resolution RES] [--n_top_genes N] [--clustering_method {leiden,louvain,kmeans}]
@@ -158,13 +158,14 @@ SQANTI-sc specific options:
   --input_dir INPUT_DIR, -i INPUT_DIR
                         Input directory for files referenced in design (Default: current dir)
   --report {pdf,html,both,skip}
-                        Report format (Default: pdf)
+                        Per-sample report format (Default: pdf)
   --samtools_cpus CPUS, -@ CPUS
                         Threads for samtools sorting/indexing (Default: 10)
   --verbose             Print detailed logs during execution
   --skip_hash           Skip UJC hashing calculation step
   --ignore_cell_summary Don't save cell summary table in report
-  --multisample_report  Generate a multisample cohort report
+  --multisample_report {pdf,html,both,skip}
+                        Multisample cohort report format, independent of --report (Default: skip)
   --multisample_report_prefix PREFIX
                         Prefix for multisample report (Default: SQANTI_sc_multisample_report)
   --count_matrix        Write a count matrix per sample in MEX format to <sampleID>_counts/
@@ -370,7 +371,7 @@ python sqanti_sc.py \
     --polyA_motif_list ./SQANTI3/data/polyA_motifs/mouse_and_human.polyA_motif.txt \
     --report both \
     --run_clustering \
-    --multisample_report
+    --multisample_report both
 ```
 <a name="providing-orthogonal-data-to-sqanti-sc"></a>
 

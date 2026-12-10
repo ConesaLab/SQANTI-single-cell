@@ -83,8 +83,9 @@ def add_downstream_args(parser, ref_gtf=True):
     # evidence flags have no counterpart here because SQANTI3 QC is not re-run.
     if ref_gtf:
         apd.add_argument('--refGTF', help='Reference annotation (GTF), for the report.')
-    apd.add_argument('--multisample_report', action='store_true', default=False,
-                     help='Generate a multisample report from the filtered cell summaries.')
+    apd.add_argument('--multisample_report', choices=["pdf", "html", "both", "skip"], default="skip",
+                     help='Multisample report format, from the filtered cell summaries. '
+                          'Independent of --report. Default: skip.')
     apd.add_argument('--multisample_report_prefix', default='SQANTI_sc_multisample_report',
                      help='Output prefix for the multisample report. '
                           'Default: SQANTI_sc_multisample_report.')

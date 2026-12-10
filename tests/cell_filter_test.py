@@ -767,7 +767,7 @@ class TestDownstreamOrdering:
     def _args(self, **kw):
         a = _FilterArgs('qc', 'out')
         a.report = 'skip'
-        a.multisample_report = False
+        a.multisample_report = 'skip'
         a.run_clustering = False
         a.count_matrix = a.export_h5ad = a.sqanti_reads_tables = False
         for k, v in kw.items():
@@ -791,7 +791,7 @@ class TestDownstreamOrdering:
         self._record(monkeypatch, calls)
         df = pd.DataFrame({'sampleID': ['s1'], 'file_acc': ['rep1']})
         filter_pipeline.run_downstream(
-            self._args(run_clustering=True, report='html', multisample_report=True,
+            self._args(run_clustering=True, report='html', multisample_report='pdf',
                        export_h5ad=True), df, 'isoforms', {})
         assert calls == ['clustering', 'outputs', 'report', 'multisample']
 

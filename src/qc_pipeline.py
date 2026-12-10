@@ -39,9 +39,10 @@ def main():
 
     write_outputs(args, df)
 
-    generate_report(args, df)
+    if args.report != 'skip':
+        generate_report(args, df)
 
-    if getattr(args, 'multisample_report', False):
+    if args.multisample_report != 'skip':
         generate_multisample_report(args, df)
 
 if __name__ == "__main__":

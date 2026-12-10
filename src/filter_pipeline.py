@@ -11,7 +11,7 @@ def run_downstream(args, df, mode, evidence):
     filter's out_dir has the same <dir>/<file_acc>/<sampleID>_* layout as a QC run, so the
     existing functions need the original design and no path rewriting. Imported lazily so
     the filter stays usable without scanpy or R installed."""
-    wanted = (args.report != 'skip', args.multisample_report, args.run_clustering,
+    wanted = (args.report != 'skip', args.multisample_report != 'skip', args.run_clustering,
               args.count_matrix, args.export_h5ad, args.sqanti_reads_tables)
     if mode is None or not any(wanted):
         return
@@ -33,7 +33,7 @@ def run_downstream(args, df, mode, evidence):
         from qc_reports import generate_report
         generate_report(args, df)
 
-    if args.multisample_report:
+    if args.multisample_report != 'skip':
         from qc_reports import generate_multisample_report
         generate_multisample_report(args, df)
 
