@@ -75,7 +75,7 @@ def build_parser(version_str: str = '1.2.0'):
     apsc.add_argument('-i', '--input_dir', default='.',
                       help='Input directory for fastq/gff/bam files.')
     apsc.add_argument('--report', choices=["pdf", "html", "both", "skip"],
-                      default="pdf", help="Report format. Default: pdf.")
+                      default="pdf", help="Per-sample report format. Default: pdf.")
     apsc.add_argument('-@', '--samtools_cpus', default=10, type=int,
                       help='Threads for samtools. Default: 10.')
     apsc.add_argument('--verbose', action="store_true", default=False,
@@ -85,8 +85,9 @@ def build_parser(version_str: str = '1.2.0'):
     apsc.add_argument('--ignore_cell_summary', action="store_true",
                       default=False,
                       help="Don't save cell summary table in report.")
-    apsc.add_argument('--multisample_report', action='store_true', default=False,
-                     help='Generate a multisample cohort report from per-sample cell summaries.')
+    apsc.add_argument('--multisample_report', choices=["pdf", "html", "both", "skip"], default="skip",
+                     help='Multisample cohort report format, from the per-sample cell summaries. '
+                          'Independent of --report. Default: skip.')
     apsc.add_argument('--multisample_report_prefix', default='SQANTI_sc_multisample_report',
                      help='Output prefix for the multisample report (default: SQANTI_sc_multisample_report).')
     apsc.add_argument('--pca_features', default=None,

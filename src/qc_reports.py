@@ -145,7 +145,7 @@ def generate_multisample_report(args, df):
     prefix = getattr(args, 'multisample_report_prefix', 'SQANTI_sc_multisample_report')
     files_arg = ",".join(cell_summaries)
     out_dir = os.path.abspath(args.out_dir)
-    report_fmt = args.report
+    report_fmt = args.multisample_report
     mode = args.mode
 
     class_files_flag = ""

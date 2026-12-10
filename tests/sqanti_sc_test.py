@@ -66,6 +66,7 @@ def mock_args(tmpdir):
             self.mode = "reads"
             self.out_dir = str(tmpdir.join("output_dir"))
             self.report = "pdf"
+            self.multisample_report = "pdf"
             self.samtools_cpus = 2
             self.verbose = True
             self.factor = None
@@ -545,6 +546,7 @@ def test_pipeline_main_smoke(
             self.refFasta = __file__
             self.mode = 'reads'
             self.report = 'pdf'
+            self.multisample_report = 'skip'
             self.SKIPHASH = True
             self.count_matrix = self.export_h5ad = self.sqanti_reads_tables = False
             self.log_level = 'INFO'
@@ -1046,6 +1048,7 @@ def test_pipeline_main_with_clustering(
             self.refFasta = __file__
             self.mode = 'isoforms'
             self.report = 'html'
+            self.multisample_report = 'skip'
             self.SKIPHASH = True
             self.count_matrix = self.export_h5ad = self.sqanti_reads_tables = False
             self.log_level = 'INFO'
@@ -2059,6 +2062,7 @@ def test_pipeline_main_with_export_h5ad(
             self.refFasta = __file__
             self.mode = 'reads'
             self.report = 'pdf'
+            self.multisample_report = 'skip'
             self.SKIPHASH = True
             self.count_matrix = self.export_h5ad = self.sqanti_reads_tables = False
             self.log_level = 'INFO'

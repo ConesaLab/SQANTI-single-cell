@@ -513,10 +513,10 @@ class TestIsoformsParser:
 
     def test_takes_the_clustering_and_report_options(self):
         ns = _args('qc', 'out', '--run_clustering', '--resolution', '0.9',
-                   '--report', 'html', '--multisample_report')
+                   '--report', 'html', '--multisample_report', 'pdf')
         assert ns.run_clustering is True
         assert ns.resolution == 0.9
-        assert ns.multisample_report is True
+        assert ns.multisample_report == 'pdf'
 
 
 # What the fake ML filter decides, as SQANTI3's R script would: PB.2.1 is a classifier
