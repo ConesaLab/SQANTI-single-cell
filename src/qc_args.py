@@ -97,6 +97,18 @@ def build_parser(version_str: str = '1.2.0'):
     add_cell_metrics_args(apsc)
     add_output_args(ap.add_argument_group("SQANTI-sc output options"))
 
+    apsh = ap.add_argument_group("SQANTI-sc large samples (reads mode)")
+    apsh.add_argument('--shards', type=int, default=1,
+                      help='Split each sample by cell barcode into this many shards, run SQANTI3 and the '
+                           'per-cell steps on each, and merge them into one sample. Every read is '
+                           'processed; memory then depends on the shard size, not the sample size. '
+                           'Needs the aligned reads as a GTF/GFF input. -n is ignored (one SQANTI3 '
+                           'process per shard). Default: 1 (no sharding).')
+    apsh.add_argument('--shard_workers', type=int, default=4,
+                      help='Shards run at the same time when --shards > 1. Default: 4.')
+    apsh.add_argument('--keep_shards', action='store_true', default=False,
+                      help='Keep the per-shard directories after merging (deleted by default).')
+
     # SQANTI3 Customization and filtering
     apc = ap.add_argument_group("SQANTI3 customization and filtering")
     apc.add_argument('--min_ref_len', type=int, default=0,
@@ -176,6 +188,9 @@ def build_parser(version_str: str = '1.2.0'):
 def warn_ignored_options(args):
     # Warn rather than reject: an ignored flag is harmless, and erroring would break
     # design files and scripts that carry it for both modes.
+    if getattr(args, 'mode', None) == 'isoforms' and getattr(args, 'shards', 1) > 1:
+        print("[WARNING] --shards is ignored in isoforms mode; it splits reads-mode samples "
+              "by cell barcode.", file=sys.stderr)
     if getattr(args, 'mode', None) == 'reads' and getattr(args, 'include_ORF', False):
         print("[WARNING] --include_ORF is ignored in reads mode. Predicting an ORF for "
               "every read is prohibitively slow, so SQANTI-sc never runs it there, and "
