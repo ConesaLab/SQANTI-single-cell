@@ -564,7 +564,7 @@ Criteria live in a JSON file (`--rules`, default `src/filter_assets/cell_filter_
     {
       "depth": 500,
       "Annotated_genes": 200,
-      "MT_perc": [0, 10]
+      "MT_perc": [0, 20]
     }
   ]
 }
@@ -587,8 +587,8 @@ As in SQANTI3, the value is a **list of rule-sets**. Rules inside one set are AN
 ```json
 {
   "all": [
-    { "depth": 500, "MT_perc": [0, 10] },
-    { "depth": 200, "Annotated_genes": 200, "MT_perc": [0, 10] }
+    { "depth": 500, "MT_perc": [0, 20] },
+    { "depth": 200, "Annotated_genes": 200, "MT_perc": [0, 20] }
   ]
 }
 ```
@@ -601,7 +601,7 @@ A cell is discarded only when **every** rule-set rejects it, so no single rule "
 
 *   **`depth`** (min 500): single-cell long-read libraries typically run in the thousands of reads or counts per real cell, so this mainly separates cells from empty droplets. Note this is a different question from whether a *proportion* is estimable: below ~10 observations a percentage moves in steps of more than 10%, so a proportion rule on a very shallow cell is noise even when the cell is real.
 *   **`Annotated_genes`** (min 200): chosen because the retention curve is flat either side of it. On data that still contains empty droplets the separation between empty and real barcodes is sharp, so anything from about 50 to 300 keeps the same cells; above roughly 500 the floor starts removing real ones. 200 sits in the middle of that plateau, which also means the exact value matters little. `Annotated_genes` rather than `Genes_in_cell`, because SQANTI3 mints a fresh `novelGene_*` id for nearly every unassignable read, so `Genes_in_cell` partly counts artifacts.
-*   **`MT_perc`** (max 10): a ruptured cell loses cytoplasmic mRNA while membrane-bound mitochondria stay, so high MT does indicate damage. MT transcripts are short and long-read protocols size-select, so expect a *lower* fraction here than the familiar short-read thresholds, not a higher one. Some cell types (cardiomyocytes, neurons) genuinely run much higher — raise it for those.
+*   **`MT_perc`** (max 20): a ruptured cell loses cytoplasmic mRNA but keeps its mitochondria, so a high MT fraction marks damage. The normal level varies by cell type (cardiomyocytes, hepatocytes and many tumour cells run high), so 20 is a ceiling for clearly broken cells, not the 5–10% cut common with short reads. Lower it for tissues where the normal level is known to be low.
 
 ### Criteria deliberately left out of the defaults
 
