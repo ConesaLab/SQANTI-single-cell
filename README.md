@@ -601,7 +601,7 @@ A cell is discarded only when **every** rule-set rejects it, so no single rule "
 
 *   **`depth`** (min 500): single-cell long-read libraries typically run in the thousands of reads or counts per real cell, so this mainly separates cells from empty droplets. Note this is a different question from whether a *proportion* is estimable: below ~10 observations a percentage moves in steps of more than 10%, so a proportion rule on a very shallow cell is noise even when the cell is real.
 *   **`Annotated_genes`** (min 200): chosen because the retention curve is flat either side of it. On data that still contains empty droplets the separation between empty and real barcodes is sharp, so anything from about 50 to 300 keeps the same cells; above roughly 500 the floor starts removing real ones. 200 sits in the middle of that plateau, which also means the exact value matters little. `Annotated_genes` rather than `Genes_in_cell`, because SQANTI3 mints a fresh `novelGene_*` id for nearly every unassignable read, so `Genes_in_cell` partly counts artifacts.
-*   **`MT_perc`** (max 20): a ruptured cell loses cytoplasmic mRNA while membrane-bound mitochondria stay, so high MT does indicate damage. The normal level, however, differs between cell types and tissues: small cells such as lymphocytes sit closer to the familiar 5–10% short-read cuts than large ones, and some cell types (cardiomyocytes, hepatocytes, kidney tubule cells, many tumour cells) run higher still. A cut at 10% therefore removes healthy cells of the high-MT types along with damaged ones. 20% is meant as a ceiling for cells that are clearly broken, within the 15–25% range most long-read single-cell studies use; a damaged cell below it shows up as an outlier only against cells of its own type, which a fixed rule cannot judge. Lower it for tissues where you know the normal level is low.
+*   **`MT_perc`** (max 20): a ruptured cell loses cytoplasmic mRNA but keeps its mitochondria, so a high MT fraction marks damage. The normal level varies by cell type (cardiomyocytes, hepatocytes and many tumour cells run high), so 20 is a ceiling for clearly broken cells, not the 5–10% cut common with short reads. Lower it for tissues where the normal level is known to be low.
 
 ### Criteria deliberately left out of the defaults
 
@@ -767,7 +767,7 @@ The proteins and their CDS coordinates (`--include_ORF`) are carried over the sa
 
 Rescue changes what the kept cells hold, so the cell summary is recomputed, as after the isoform filter. A cell the isoform filter emptied can hold counts again, and the log says how many do. `--out_dir` must be new or empty, because SQANTI3 rescue silently reuses an alignment it finds there from an earlier run. When no reference transcript lost all its FSMs, automatic rescue has nothing to put back: the log says so, and the output holds the kept models unchanged.
 
-The final cell filter is the cell filter run again on the rescue output. It judges each cell on the counts it holds after the isoform filter and rescue, and a cell's `MT_perc` can be higher there than at the first cell filter. A ceiling well above the usual range, as in the default, keeps the final pass from re-judging cells that only sat near it.
+The final cell filter is the cell filter run again on the rescue output:
 
 ```bash
 python sqanti_sc_filter.py cells \
