@@ -62,10 +62,10 @@ def annotate_with_ujc_hash(args, df):
         os.rename(f"{outputPathPrefix}tmp_UJC_chr.txt", f"{outputPathPrefix}tmp_UJC.txt")
 
         classfile = f"{outputPathPrefix}_classification.txt"
+        # By name: SQANTI3 inserted start/end after chrom, so positional columns picked up the wrong fields
         clas_df = pd.read_csv(
-            classfile, sep="\t", usecols=[0, 1, 2, 7], dtype="str"
-        )
-        clas_df.columns = ["isoform", "chr", "strand", "associated_transcript"]
+            classfile, sep="\t", usecols=["isoform", "chrom", "strand", "associated_transcript"], dtype="str"
+        ).rename(columns={"chrom": "chr"})
         ujc_df = pd.read_csv(
             f"{outputPathPrefix}tmp_UJC.txt", sep='\t',
             names=["isoform", "jxn_string"], dtype="str"
