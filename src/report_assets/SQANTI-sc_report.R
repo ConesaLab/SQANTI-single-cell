@@ -341,6 +341,17 @@ zoom_inset_limits <- function(max_val, min_val) {
   c(min_val, max_val)
 }
 
+# Same placeholder as the UMAP panes draw for a pane with nothing to show. Every pane is shown at
+# page width, so the text is scaled by the chunk's fig.width to match the 8-in UMAP panes.
+no_data_plot <- function() {
+  fig_width <- knitr::opts_current$get("fig.width")
+  if (is.null(fig_width)) fig_width <- 8
+  ggplot2::ggplot() +
+    ggplot2::annotate("text", x = 0.5, y = 0.5, label = "No data available",
+                      size = ggplot2::GeomText$default_aes$size * fig_width / 8) +
+    ggplot2::theme_void()
+}
+
 # Helper: generic violin + box + mean-cross plot with shared theme
 build_violin_plot <- function(df_long,
                               title,
@@ -621,6 +632,10 @@ generate_sqantisc_plots <- function(SQANTI_cell_summary, Classification_file, Ju
             return(df)
           }
 
+          # prepare_violin_data() drops cells without a value, and ggplot cannot draw a violin
+          # with no rows, so a column no cell has a value for gets no plot.
+          has_values <- function(col) col %in% colnames(merged_umap) && any(!is.na(merged_umap[[col]]))
+
           unique_clusters <- levels(merged_umap$Cluster)
           cluster_colors <- scales::hue_pal()(length(unique_clusters))
           names(cluster_colors) <- unique_clusters
@@ -630,7 +645,7 @@ generate_sqantisc_plots <- function(SQANTI_cell_summary, Classification_file, Ju
           # ----------------------------------------------------------------
           gg_cat_cluster_plots <<- list()
           for (cat_col in names(cat_colors)) {
-            if (cat_col %in% colnames(merged_umap)) {
+            if (has_values(cat_col)) {
               cat_color <- cat_colors[[cat_col]]
               cat_label <- cat_labels[[cat_col]]
 
@@ -848,7 +863,7 @@ generate_sqantisc_plots <- function(SQANTI_cell_summary, Classification_file, Ju
                 tag <- cat_labels[[cat_col]]
                 prop_col <- paste0(cat_col_prefixes[[cat_col]], "_TSS_ratio_validated_prop")
 
-                if (prop_col %in% colnames(merged_umap)) {
+                if (has_values(prop_col)) {
                   # Define single color map
                   current_cat_color <- cat_colors[[cat_col]]
                   fixed_color_map <- rep(current_cat_color, length(unique_clusters))
@@ -904,7 +919,7 @@ generate_sqantisc_plots <- function(SQANTI_cell_summary, Classification_file, Ju
               # New column name format: {PREFIX}_srjunctions_support_prop
               sr_col <- paste0(cat_col_prefixes[[cat_col]], "_srjunctions_support_prop")
 
-              if (sr_col %in% colnames(merged_umap)) {
+              if (has_values(sr_col)) {
                 cat_data <- prepare_violin_data(merged_umap, sr_col)
 
                 current_cat_color <- cat_colors[[cat_col]]

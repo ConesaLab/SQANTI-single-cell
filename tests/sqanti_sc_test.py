@@ -724,7 +724,7 @@ def test_generate_report_subprocess_error(mock_isfile, mock_run, mock_args, caps
     generate_report(mock_args, df)
 
     captured = capsys.readouterr()
-    assert "Error generating report" in captured.out
+    assert "Error generating report" in captured.err
 
 
 def test_fill_design_table_missing_columns(mock_args):

@@ -2244,6 +2244,8 @@ if (show_cat_cluster) {
 ```{r cat-cluster-FSM, fig.height=8, fig.width=12, eval=show_cat_cluster, out.width="100%"}
 if (show_cat_cluster && !is.null(gg_cat_cluster_plots[["FSM"]])) {
   print(gg_cat_cluster_plots[["FSM"]])
+} else {
+  print(no_data_plot())
 }
 ```
 </div>
@@ -2251,6 +2253,8 @@ if (show_cat_cluster && !is.null(gg_cat_cluster_plots[["FSM"]])) {
 ```{r cat-cluster-ISM, fig.height=8, fig.width=12, eval=show_cat_cluster, out.width="100%"}
 if (show_cat_cluster && !is.null(gg_cat_cluster_plots[["ISM"]])) {
   print(gg_cat_cluster_plots[["ISM"]])
+} else {
+  print(no_data_plot())
 }
 ```
 </div>
@@ -2258,6 +2262,8 @@ if (show_cat_cluster && !is.null(gg_cat_cluster_plots[["ISM"]])) {
 ```{r cat-cluster-NIC, fig.height=8, fig.width=12, eval=show_cat_cluster, out.width="100%"}
 if (show_cat_cluster && !is.null(gg_cat_cluster_plots[["NIC"]])) {
   print(gg_cat_cluster_plots[["NIC"]])
+} else {
+  print(no_data_plot())
 }
 ```
 </div>
@@ -2265,6 +2271,8 @@ if (show_cat_cluster && !is.null(gg_cat_cluster_plots[["NIC"]])) {
 ```{r cat-cluster-NNC, fig.height=8, fig.width=12, eval=show_cat_cluster, out.width="100%"}
 if (show_cat_cluster && !is.null(gg_cat_cluster_plots[["NNC"]])) {
   print(gg_cat_cluster_plots[["NNC"]])
+} else {
+  print(no_data_plot())
 }
 ```
 </div>
@@ -2272,6 +2280,8 @@ if (show_cat_cluster && !is.null(gg_cat_cluster_plots[["NNC"]])) {
 ```{r cat-cluster-Genic_Genomic_cat, fig.height=8, fig.width=12, eval=show_cat_cluster, out.width="100%"}
 if (show_cat_cluster && !is.null(gg_cat_cluster_plots[["Genic Genomic"]])) {
   print(gg_cat_cluster_plots[["Genic Genomic"]])
+} else {
+  print(no_data_plot())
 }
 ```
 </div>
@@ -2279,6 +2289,8 @@ if (show_cat_cluster && !is.null(gg_cat_cluster_plots[["Genic Genomic"]])) {
 ```{r cat-cluster-Antisense, fig.height=8, fig.width=12, eval=show_cat_cluster, out.width="100%"}
 if (show_cat_cluster && !is.null(gg_cat_cluster_plots[["Antisense"]])) {
   print(gg_cat_cluster_plots[["Antisense"]])
+} else {
+  print(no_data_plot())
 }
 ```
 </div>
@@ -2286,6 +2298,8 @@ if (show_cat_cluster && !is.null(gg_cat_cluster_plots[["Antisense"]])) {
 ```{r cat-cluster-Fusion, fig.height=8, fig.width=12, eval=show_cat_cluster, out.width="100%"}
 if (show_cat_cluster && !is.null(gg_cat_cluster_plots[["Fusion"]])) {
   print(gg_cat_cluster_plots[["Fusion"]])
+} else {
+  print(no_data_plot())
 }
 ```
 </div>
@@ -2293,6 +2307,8 @@ if (show_cat_cluster && !is.null(gg_cat_cluster_plots[["Fusion"]])) {
 ```{r cat-cluster-Intergenic, fig.height=8, fig.width=12, eval=show_cat_cluster, out.width="100%"}
 if (show_cat_cluster && !is.null(gg_cat_cluster_plots[["Intergenic"]])) {
   print(gg_cat_cluster_plots[["Intergenic"]])
+} else {
+  print(no_data_plot())
 }
 ```
 </div>
@@ -2300,6 +2316,8 @@ if (show_cat_cluster && !is.null(gg_cat_cluster_plots[["Intergenic"]])) {
 ```{r cat-cluster-Genic_Intron_cat, fig.height=8, fig.width=12, eval=show_cat_cluster, out.width="100%"}
 if (show_cat_cluster && !is.null(gg_cat_cluster_plots[["Genic Intron"]])) {
   print(gg_cat_cluster_plots[["Genic Intron"]])
+} else {
+  print(no_data_plot())
 }
 ```
 </div>
@@ -2490,6 +2508,8 @@ if (show_len_cluster) {
 all_lbl <- all_entities_label
 if (show_len_cluster && !is.null(gg_len_cluster_plots[[all_lbl]])) {
   print(gg_len_cluster_plots[[all_lbl]])
+} else {
+  print(no_data_plot())
 }
 ```
 </div>
@@ -2497,6 +2517,8 @@ if (show_len_cluster && !is.null(gg_len_cluster_plots[[all_lbl]])) {
 ```{r len-cluster-FSM, fig.height=8, fig.width=12, eval=show_len_cluster, out.width="100%"}
 if (show_len_cluster && !is.null(gg_len_cluster_plots[["FSM"]])) {
   print(gg_len_cluster_plots[["FSM"]])
+} else {
+  print(no_data_plot())
 }
 ```
 </div>
@@ -2504,6 +2526,8 @@ if (show_len_cluster && !is.null(gg_len_cluster_plots[["FSM"]])) {
 ```{r len-cluster-ISM, fig.height=8, fig.width=12, eval=show_len_cluster, out.width="100%"}
 if (show_len_cluster && !is.null(gg_len_cluster_plots[["ISM"]])) {
   print(gg_len_cluster_plots[["ISM"]])
+} else {
+  print(no_data_plot())
 }
 ```
 </div>
@@ -2511,6 +2535,8 @@ if (show_len_cluster && !is.null(gg_len_cluster_plots[["ISM"]])) {
 ```{r len-cluster-NIC, fig.height=8, fig.width=12, eval=show_len_cluster, out.width="100%"}
 if (show_len_cluster && !is.null(gg_len_cluster_plots[["NIC"]])) {
   print(gg_len_cluster_plots[["NIC"]])
+} else {
+  print(no_data_plot())
 }
 ```
 </div>
@@ -2518,6 +2544,8 @@ if (show_len_cluster && !is.null(gg_len_cluster_plots[["NIC"]])) {
 ```{r len-cluster-NNC, fig.height=8, fig.width=12, eval=show_len_cluster, out.width="100%"}
 if (show_len_cluster && !is.null(gg_len_cluster_plots[["NNC"]])) {
   print(gg_len_cluster_plots[["NNC"]])
+} else {
+  print(no_data_plot())
 }
 ```
 </div>
@@ -2525,6 +2553,8 @@ if (show_len_cluster && !is.null(gg_len_cluster_plots[["NNC"]])) {
 ```{r len-cluster-GenicGenomic, fig.height=8, fig.width=12, eval=show_len_cluster, out.width="100%"}
 if (show_len_cluster && !is.null(gg_len_cluster_plots[["Genic Genomic"]])) {
   print(gg_len_cluster_plots[["Genic Genomic"]])
+} else {
+  print(no_data_plot())
 }
 ```
 </div>
@@ -2532,6 +2562,8 @@ if (show_len_cluster && !is.null(gg_len_cluster_plots[["Genic Genomic"]])) {
 ```{r len-cluster-Antisense, fig.height=8, fig.width=12, eval=show_len_cluster, out.width="100%"}
 if (show_len_cluster && !is.null(gg_len_cluster_plots[["Antisense"]])) {
   print(gg_len_cluster_plots[["Antisense"]])
+} else {
+  print(no_data_plot())
 }
 ```
 </div>
@@ -2539,6 +2571,8 @@ if (show_len_cluster && !is.null(gg_len_cluster_plots[["Antisense"]])) {
 ```{r len-cluster-Fusion, fig.height=8, fig.width=12, eval=show_len_cluster, out.width="100%"}
 if (show_len_cluster && !is.null(gg_len_cluster_plots[["Fusion"]])) {
   print(gg_len_cluster_plots[["Fusion"]])
+} else {
+  print(no_data_plot())
 }
 ```
 </div>
@@ -2546,6 +2580,8 @@ if (show_len_cluster && !is.null(gg_len_cluster_plots[["Fusion"]])) {
 ```{r len-cluster-Intergenic, fig.height=8, fig.width=12, eval=show_len_cluster, out.width="100%"}
 if (show_len_cluster && !is.null(gg_len_cluster_plots[["Intergenic"]])) {
   print(gg_len_cluster_plots[["Intergenic"]])
+} else {
+  print(no_data_plot())
 }
 ```
 </div>
@@ -2553,6 +2589,8 @@ if (show_len_cluster && !is.null(gg_len_cluster_plots[["Intergenic"]])) {
 ```{r len-cluster-GenicIntron, fig.height=8, fig.width=12, eval=show_len_cluster, out.width="100%"}
 if (show_len_cluster && !is.null(gg_len_cluster_plots[["Genic Intron"]])) {
   print(gg_len_cluster_plots[["Genic Intron"]])
+} else {
+  print(no_data_plot())
 }
 ```
 </div>
@@ -2607,6 +2645,8 @@ if (show_sr_cluster) {
 ```{r sr-cluster-Global, fig.height=8, fig.width=12, eval=show_sr_cluster, out.width="100%"}
 if (show_sr_cluster && !is.null(gg_sr_cluster_plots[[all_counts_label]])) {
   print(gg_sr_cluster_plots[[all_counts_label]])
+} else {
+  print(no_data_plot())
 }
 ```
 </div>
@@ -2614,6 +2654,8 @@ if (show_sr_cluster && !is.null(gg_sr_cluster_plots[[all_counts_label]])) {
 ```{r sr-cluster-FSM, fig.height=8, fig.width=12, eval=show_sr_cluster, out.width="100%"}
 if (show_sr_cluster && !is.null(gg_sr_cluster_plots[["FSM"]])) {
   print(gg_sr_cluster_plots[["FSM"]])
+} else {
+  print(no_data_plot())
 }
 ```
 </div>
@@ -2621,6 +2663,8 @@ if (show_sr_cluster && !is.null(gg_sr_cluster_plots[["FSM"]])) {
 ```{r sr-cluster-ISM, fig.height=8, fig.width=12, eval=show_sr_cluster, out.width="100%"}
 if (show_sr_cluster && !is.null(gg_sr_cluster_plots[["ISM"]])) {
   print(gg_sr_cluster_plots[["ISM"]])
+} else {
+  print(no_data_plot())
 }
 ```
 </div>
@@ -2628,6 +2672,8 @@ if (show_sr_cluster && !is.null(gg_sr_cluster_plots[["ISM"]])) {
 ```{r sr-cluster-NIC, fig.height=8, fig.width=12, eval=show_sr_cluster, out.width="100%"}
 if (show_sr_cluster && !is.null(gg_sr_cluster_plots[["NIC"]])) {
   print(gg_sr_cluster_plots[["NIC"]])
+} else {
+  print(no_data_plot())
 }
 ```
 </div>
@@ -2635,6 +2681,8 @@ if (show_sr_cluster && !is.null(gg_sr_cluster_plots[["NIC"]])) {
 ```{r sr-cluster-NNC, fig.height=8, fig.width=12, eval=show_sr_cluster, out.width="100%"}
 if (show_sr_cluster && !is.null(gg_sr_cluster_plots[["NNC"]])) {
   print(gg_sr_cluster_plots[["NNC"]])
+} else {
+  print(no_data_plot())
 }
 ```
 </div>
@@ -2642,6 +2690,8 @@ if (show_sr_cluster && !is.null(gg_sr_cluster_plots[["NNC"]])) {
 ```{r sr-cluster-Genic_Genomic, fig.height=8, fig.width=12, eval=show_sr_cluster, out.width="100%"}
 if (show_sr_cluster && !is.null(gg_sr_cluster_plots[["Genic Genomic"]])) {
   print(gg_sr_cluster_plots[["Genic Genomic"]])
+} else {
+  print(no_data_plot())
 }
 ```
 </div>
@@ -2649,6 +2699,8 @@ if (show_sr_cluster && !is.null(gg_sr_cluster_plots[["Genic Genomic"]])) {
 ```{r sr-cluster-Antisense, fig.height=8, fig.width=12, eval=show_sr_cluster, out.width="100%"}
 if (show_sr_cluster && !is.null(gg_sr_cluster_plots[["Antisense"]])) {
   print(gg_sr_cluster_plots[["Antisense"]])
+} else {
+  print(no_data_plot())
 }
 ```
 </div>
@@ -2656,6 +2708,8 @@ if (show_sr_cluster && !is.null(gg_sr_cluster_plots[["Antisense"]])) {
 ```{r sr-cluster-Fusion, fig.height=8, fig.width=12, eval=show_sr_cluster, out.width="100%"}
 if (show_sr_cluster && !is.null(gg_sr_cluster_plots[["Fusion"]])) {
   print(gg_sr_cluster_plots[["Fusion"]])
+} else {
+  print(no_data_plot())
 }
 ```
 </div>
@@ -2663,6 +2717,8 @@ if (show_sr_cluster && !is.null(gg_sr_cluster_plots[["Fusion"]])) {
 ```{r sr-cluster-Intergenic, fig.height=8, fig.width=12, eval=show_sr_cluster, out.width="100%"}
 if (show_sr_cluster && !is.null(gg_sr_cluster_plots[["Intergenic"]])) {
   print(gg_sr_cluster_plots[["Intergenic"]])
+} else {
+  print(no_data_plot())
 }
 ```
 </div>
@@ -2670,6 +2726,8 @@ if (show_sr_cluster && !is.null(gg_sr_cluster_plots[["Intergenic"]])) {
 ```{r sr-cluster-Genic_Intron, fig.height=8, fig.width=12, eval=show_sr_cluster, out.width="100%"}
 if (show_sr_cluster && !is.null(gg_sr_cluster_plots[["Genic Intron"]])) {
   print(gg_sr_cluster_plots[["Genic Intron"]])
+} else {
+  print(no_data_plot())
 }
 ```
 </div>
@@ -2866,6 +2924,8 @@ if (show_tss_cluster) {
 ```{r tss-cluster-Global, fig.height=8, fig.width=12, eval=show_tss_cluster, out.width="100%"}
 if (show_tss_cluster && !is.null(gg_tss_cluster_plots[[all_counts_label]])) {
   print(gg_tss_cluster_plots[[all_counts_label]])
+} else {
+  print(no_data_plot())
 }
 ```
 </div>
@@ -2874,6 +2934,8 @@ if (show_tss_cluster && !is.null(gg_tss_cluster_plots[[all_counts_label]])) {
 ```{r tss-cluster-FSM, fig.height=8, fig.width=12, eval=show_tss_cluster, out.width="100%"}
 if (show_tss_cluster && !is.null(gg_tss_cluster_plots[["FSM"]])) {
   print(gg_tss_cluster_plots[["FSM"]])
+} else {
+  print(no_data_plot())
 }
 ```
 </div>
@@ -2882,6 +2944,8 @@ if (show_tss_cluster && !is.null(gg_tss_cluster_plots[["FSM"]])) {
 ```{r tss-cluster-ISM, fig.height=8, fig.width=12, eval=show_tss_cluster, out.width="100%"}
 if (show_tss_cluster && !is.null(gg_tss_cluster_plots[["ISM"]])) {
   print(gg_tss_cluster_plots[["ISM"]])
+} else {
+  print(no_data_plot())
 }
 ```
 </div>
@@ -2890,6 +2954,8 @@ if (show_tss_cluster && !is.null(gg_tss_cluster_plots[["ISM"]])) {
 ```{r tss-cluster-NIC, fig.height=8, fig.width=12, eval=show_tss_cluster, out.width="100%"}
 if (show_tss_cluster && !is.null(gg_tss_cluster_plots[["NIC"]])) {
   print(gg_tss_cluster_plots[["NIC"]])
+} else {
+  print(no_data_plot())
 }
 ```
 </div>
@@ -2898,6 +2964,8 @@ if (show_tss_cluster && !is.null(gg_tss_cluster_plots[["NIC"]])) {
 ```{r tss-cluster-NNC, fig.height=8, fig.width=12, eval=show_tss_cluster, out.width="100%"}
 if (show_tss_cluster && !is.null(gg_tss_cluster_plots[["NNC"]])) {
   print(gg_tss_cluster_plots[["NNC"]])
+} else {
+  print(no_data_plot())
 }
 ```
 </div>
@@ -2906,6 +2974,8 @@ if (show_tss_cluster && !is.null(gg_tss_cluster_plots[["NNC"]])) {
 ```{r tss-cluster-Genic_Genomic, fig.height=8, fig.width=12, eval=show_tss_cluster, out.width="100%"}
 if (show_tss_cluster && !is.null(gg_tss_cluster_plots[["Genic Genomic"]])) {
   print(gg_tss_cluster_plots[["Genic Genomic"]])
+} else {
+  print(no_data_plot())
 }
 ```
 </div>
@@ -2914,6 +2984,8 @@ if (show_tss_cluster && !is.null(gg_tss_cluster_plots[["Genic Genomic"]])) {
 ```{r tss-cluster-Antisense, fig.height=8, fig.width=12, eval=show_tss_cluster, out.width="100%"}
 if (show_tss_cluster && !is.null(gg_tss_cluster_plots[["Antisense"]])) {
   print(gg_tss_cluster_plots[["Antisense"]])
+} else {
+  print(no_data_plot())
 }
 ```
 </div>
@@ -2922,6 +2994,8 @@ if (show_tss_cluster && !is.null(gg_tss_cluster_plots[["Antisense"]])) {
 ```{r tss-cluster-Fusion, fig.height=8, fig.width=12, eval=show_tss_cluster, out.width="100%"}
 if (show_tss_cluster && !is.null(gg_tss_cluster_plots[["Fusion"]])) {
   print(gg_tss_cluster_plots[["Fusion"]])
+} else {
+  print(no_data_plot())
 }
 ```
 </div>
@@ -2930,6 +3004,8 @@ if (show_tss_cluster && !is.null(gg_tss_cluster_plots[["Fusion"]])) {
 ```{r tss-cluster-Intergenic, fig.height=8, fig.width=12, eval=show_tss_cluster, out.width="100%"}
 if (show_tss_cluster && !is.null(gg_tss_cluster_plots[["Intergenic"]])) {
   print(gg_tss_cluster_plots[["Intergenic"]])
+} else {
+  print(no_data_plot())
 }
 ```
 </div>
@@ -2938,6 +3014,8 @@ if (show_tss_cluster && !is.null(gg_tss_cluster_plots[["Intergenic"]])) {
 ```{r tss-cluster-Genic_Intron, fig.height=8, fig.width=12, eval=show_tss_cluster, out.width="100%"}
 if (show_tss_cluster && !is.null(gg_tss_cluster_plots[["Genic Intron"]])) {
   print(gg_tss_cluster_plots[["Genic Intron"]])
+} else {
+  print(no_data_plot())
 }
 ```
 </div>
