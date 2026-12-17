@@ -8,6 +8,8 @@ from filter_io import (RESCUE_CANDIDATES, RESCUE_TABLE, cell_summary_path,
 
 
 def generate_report(args, df):
+    """Render each sample's report; returns False if any render failed."""
+    ok = True
     for index, row in df.iterrows():
         file_acc = row['file_acc']
         sampleID = row['sampleID']
@@ -89,13 +91,16 @@ def generate_report(args, df):
                       file=sys.stdout)
             except subprocess.CalledProcessError as e:
                 print(f"Error generating report for {class_file}: {e}",
-                      file=sys.stdout)
+                      file=sys.stderr)
+                ok = False
         else:
             print(f"Classification file for {file_acc} not found.",
                   file=sys.stdout)
+    return ok
 
 
 def generate_multisample_report(args, df):
+    """Returns False if the render failed, True otherwise (including when skipped)."""
     try:
         total_samples = df.shape[0]
     except Exception:
@@ -104,7 +109,7 @@ def generate_multisample_report(args, df):
     if total_samples < 2:
         print("[INFO] Design has fewer than 2 samples. Skipping multisample report.",
               file=sys.stdout)
-        return
+        return True
 
     cell_summaries = []
     class_files = []
@@ -140,7 +145,7 @@ def generate_multisample_report(args, df):
     if len(cell_summaries) < 2:
         print("[INFO] Fewer than 2 cell summaries found. Skipping multisample report.",
               file=sys.stdout)
-        return
+        return True
 
     prefix = getattr(args, 'multisample_report_prefix', 'SQANTI_sc_multisample_report')
     files_arg = ",".join(cell_summaries)
@@ -178,5 +183,7 @@ def generate_multisample_report(args, df):
         print("**** Multisample SQANTI-sc report generated.", file=sys.stdout)
     except subprocess.CalledProcessError as e:
         print(f"[ERROR] Multisample report generation failed: {e}", file=sys.stderr)
+        return False
+    return True
 
 

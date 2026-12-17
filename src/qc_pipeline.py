@@ -43,11 +43,17 @@ def main():
 
     write_outputs(args, df)
 
+    failed = False
     if args.report != 'skip':
-        generate_report(args, df)
+        failed |= generate_report(args, df) is False
 
     if args.multisample_report != 'skip':
-        generate_multisample_report(args, df)
+        failed |= generate_multisample_report(args, df) is False
+
+    if failed:
+        print("Error: report generation failed (see above); the other outputs were written.",
+              file=sys.stderr)
+        sys.exit(1)
 
 if __name__ == "__main__":
     main()

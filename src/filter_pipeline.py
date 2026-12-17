@@ -29,13 +29,19 @@ def run_downstream(args, df, mode, evidence):
     from qc_outputs import write_outputs
     write_outputs(args, df)
 
+    failed = False
     if args.report != 'skip':
         from qc_reports import generate_report
-        generate_report(args, df)
+        failed |= generate_report(args, df) is False
 
     if args.multisample_report != 'skip':
         from qc_reports import generate_multisample_report
-        generate_multisample_report(args, df)
+        failed |= generate_multisample_report(args, df) is False
+
+    if failed:
+        print("Error: report generation failed (see above); the other outputs were written.",
+              file=sys.stderr)
+        sys.exit(1)
 
 
 def main():
