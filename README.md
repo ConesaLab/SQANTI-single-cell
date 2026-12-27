@@ -930,7 +930,7 @@ The resulting `.h5ad` file contains:
 | `.obs["cluster"]` | Cluster labels (if clustering results provided) |
 | `.obsm["X_umap"]` | UMAP coordinates (if clustering results provided) |
 | `.var` | Gene/feature metadata |
-| `.uns["isoform_features"]` | Isoform-to-gene mapping (isoforms mode only) |
+| `.uns["isoform_features"]` | Isoform-to-gene mapping: a table with one row per column of `.obsm["isoform_counts"]`, in the same order (isoforms mode only) |
 
 <a name="regenerate-multisample-reports-from-existing-outputs"></a>
 
