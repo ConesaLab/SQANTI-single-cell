@@ -136,7 +136,7 @@ def _build_anndata(gene_mat, barcodes, genes, iso_mat=None, isoforms=None, iso_g
     if iso_mat is not None and isoforms is not None:
         iso_var = pd.DataFrame({"isoform_id": isoforms, "associated_gene": iso_genes}, index=isoforms)
         adata.obsm["isoform_counts"] = iso_mat
-        adata.uns["isoform_features"] = iso_var.to_dict()
+        adata.uns["isoform_features"] = iso_var
 
     # Embed cell summary
     if cell_summary_file and os.path.isfile(cell_summary_file):

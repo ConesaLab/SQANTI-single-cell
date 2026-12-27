@@ -208,7 +208,8 @@ def _build_anndata(gene_mat, barcodes, genes, iso_mat=None,
         # Practical solution: store isoform counts as a dense/sparse
         # matrix in .obsm with feature names in .uns.
         adata.obsm["isoform_counts"] = iso_mat
-        adata.uns["isoform_features"] = iso_var.to_dict()
+        # A table, not a dict: AnnData writes every dict entry as its own HDF5 dataset.
+        adata.uns["isoform_features"] = iso_var
 
     # Embed cell summary as .obs
     if cell_summary_file and os.path.isfile(cell_summary_file):
